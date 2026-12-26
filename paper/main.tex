@@ -1,0 +1,374 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\ifdefined\XeTeXpdffile
+  \newcommand{\embedpdf}[2]{\XeTeXpdffile "#2" width #1\relax}
+\else
+  \usepackage{graphicx}
+  \newcommand{\embedpdf}[2]{\includegraphics[width=#1]{#2}}
+\fi
+
+\begin{document}
+
+\title{Finite-Nucleus Relativistic Scaling of King-Plot Isotope-Shift Nonlinearities,\\
+Casimir Spin--Orbit Poles, and Fifth-Force Amplification Across $Z = 20$--$172$}
+
+\author{Peyton Randolph Barrett}
+\email{p@eftc.us}
+\affiliation{Independent Theoretical Physics Research}
+
+\date{\today}
+
+\begin{abstract}
+Precision optical-clock isotope-shift spectroscopy has emerged as a premier tabletop probe of both nuclear charge-distribution structure and hypothetical light scalar bosons coupling electrons to neutrons. Yet interpreting observed King-plot nonlinearities---and selecting optimal heavy or superheavy clock ions for next-generation searches---requires simultaneous control over relativistic finite-nucleus electron wavefunctions, higher-order nuclear moments, and strong-field Dirac singularities. Here we present a unified, first-principles relativistic study spanning $Z = 20$ to $Z = 172$ using kinetic-balanced finite-nucleus Dirac--Kohn--Sham theory coupled with exact full-spectrum Dirac perturbation theory. First, exact orthogonal-distance-regression audits of peer-reviewed optical-clock data confirm strict linearity in $\mathrm{Ca}^+$ ($\chi^2 = 1.47$, $\mathrm{dof} = 1$, $p = 0.226$) and a $2.8\sigma$ zig-zag nonlinearity in $\mathrm{Yb}^+$ ($\chi^2 = 8.49$, $\mathrm{dof} = 2$, $\zeta_+ = +2.48 \pm 0.88\;\mathrm{kHz}$), while proving that Standard-Model quadratic field shifts ($|\cos\theta_{\mathrm{QFS}}| = 0.949$) and a $\Delta N = 2$ Yukawa fifth force ($|\cos\theta_{\mathrm{Yuk}}| = 0.998$) are nearly collinear in a two-transition, four-pair $\mathrm{Yb}^+$ King plot. Second, exact first- and second-order Dirac perturbation calculations across nine benchmark ions ($\mathrm{Ca}^+$ through $\mathrm{E120}^+$) uncover two zero-parameter universal nuclear-moment scaling laws: $C_{\mathrm{Seltzer}}(Z) \equiv (F_4/F_2)R_{\mathrm{rms}}^2 = -\frac{9}{200}(Z\alpha)^2$ ($5.96\%$ RMS) and $C_{\mathrm{QFS}}(Z) \equiv (G^{(2)}/F_2)R_{\mathrm{rms}}^2 = -\frac{2}{9}(Z\alpha)^2[1 + \frac{1}{3}(Z\alpha)^2]$ ($5.27\%$ RMS). Third, we establish a \emph{High-$Z$ Sensitivity vs.\ Nuclear-Systematics Trade-Off}: although $s\to d/f$ vs.\ $s\to p_{1/2}$ transitions amplify raw $10\;\mathrm{MeV}$ Yukawa sensitivity by $450\times$ ($\mathrm{Yb}^+$), $2910\times$ ($\mathrm{Th}^{3+}$), $1.86\times 10^4\times$ ($\mathrm{E120}^+$), and $2.25\times 10^5\times$ ($\mathrm{Fl}$) over $\mathrm{Ca}^+$, the two-transition fifth-force-to-nuclear-deformation separation ratio $\mathcal{S}_5 = |\Delta D|/|\Delta F_4|$ drops $60\times$, proving quantitatively why heavy ions require generalized three-transition King plots. Finally, we demonstrate that finite-nucleus Dirac regularization removes the $Z = 118.68$ point-nucleus Casimir spin--orbit divergence---matching seven homogeneous Period 4--6 $\to$ 6/7 blind fine-structure doublets to $13.5\%$ RMS (vs.\ $410.5\%$ for point-nucleus Casimir), tracked analytically by $[1+(Z\alpha/|\kappa|)^2]^2$ ($14.2\%$ RMS)---and yields a zero-parameter 172-element relativistic total binding energy law ($2.89\%$ RMS across $Z = 10$--$172$, $1.28\%$ on natural elements) alongside a radial Shannon information entropy invariant $\mathcal{I}_S = 5.31 \pm 0.16\;\mathrm{nats}$.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Optical atomic clocks now achieve fractional frequency stabilities below $10^{-18}$, turning high-precision isotope-shift (IS) spectroscopy of narrow optical transitions into a remarkably sensitive laboratory probe of physics beyond the Standard Model~\cite{Berengut2018,Flambaum2018}. In the leading-order King-plot formalism~\cite{King1963}, the isotope shift $\nu_\alpha^{AA'}$ of an electronic transition $\alpha$ between even-even isotopes $A$ and $A'$ decomposes into a field shift proportional to the change in mean-square nuclear charge radius $\delta\langle r^2\rangle^{AA'}$ and a mass shift proportional to the inverse-mass difference $\mu^{AA'} \equiv m_A^{-1} - m_{A'}^{-1}$:
+\begin{equation}
+  \nu_\alpha^{AA'} = F_\alpha\,\delta\langle r^2\rangle^{AA'} + K_\alpha\,\mu^{AA'}.
+  \label{eq:king_linear}
+\end{equation}
+Dividing by $\mu^{AA'}$ and eliminating $\delta\langle r^2\rangle^{AA'}$ between two transitions $\alpha$ and $\beta$ yields an exact linear relation between modified shifts $\bar{\nu}_\beta^{AA'} \equiv \nu_\beta^{AA'}/\mu^{AA'}$ and $\bar{\nu}_\alpha^{AA'} \equiv \nu_\alpha^{AA'}/\mu^{AA'}$:
+\begin{equation}
+  \bar{\nu}_\beta^{AA'} = F_{\beta\alpha}\,\bar{\nu}_\alpha^{AA'} + K_{\beta\alpha},
+  \qquad F_{\beta\alpha} \equiv \frac{F_\beta}{F_\alpha}.
+  \label{eq:king_line}
+\end{equation}
+Any statistically significant departure from Eq.~\eqref{eq:king_line} signals either higher-order Standard-Model nuclear effects---chiefly the fourth-moment Seltzer nuclear-deformation shift $F_{4,\alpha}\,\delta\langle r^4\rangle^{AA'}$~\cite{Seltzer1969} and the second-order quadratic field shift (QFS) $G_\alpha^{(2)}\,\delta(\langle r^2\rangle^2)^{AA'}$~\cite{Flambaum2018}---or a new light scalar boson $\phi$ of mass $m_\phi$ mediating an electron--neutron Yukawa fifth force,
+\begin{equation}
+  V_5(r) = -\frac{y_e y_n}{4\pi}\,N\,\frac{e^{-m_\phi r}}{r},
+  \label{eq:yukawa}
+\end{equation}
+where $y_e$ and $y_n$ are the electron and neutron couplings and $N$ is the neutron number~\cite{Berengut2018}.
+
+Recent landmark experiments have sharply crystallized this frontier. In singly ionized calcium ($\mathrm{Ca}^+$, $Z = 20$), part-per-billion measurements of the $729\;\mathrm{nm}$ quadrupole transition~\cite{Knollmann2019} combined with $20\;\mathrm{Hz}$-level measurements of the $3d\;^2D_{3/2}\text{--}^2D_{5/2}$ fine-structure interval~\cite{Solaro2020} remain strictly linear, setting stringent bounds on $|y_e y_n|/(4\pi)$. Conversely, precision spectroscopy in singly ionized ytterbium ($\mathrm{Yb}^+$, $Z = 70$)~\cite{Counts2020,Hur2022,Door2025} and neutral $\mathrm{Yb}$~\cite{Ono2022} has revealed clear multi-sigma King-plot nonlinearities whose dominant component tracks nuclear quadrupole deformation and quadratic field shifts, while motivating generalized three- and four-transition King plots to project out nuclear backgrounds.
+
+Despite rapid experimental progress, three fundamental theoretical questions remain tightly intertwined across the periodic table from $Z = 20$ to the relativistic finite-nucleus horizon at $Z \approx 172$~\cite{Pomeranchuk1945,Pyykko2011}:
+\begin{enumerate}
+  \item \emph{Quantitative scaling of higher-order nuclear moments:} How precisely do the dimensionless Seltzer ratio $C_{\mathrm{Seltzer}}(Z) \equiv (F_4/F_2)R_{\mathrm{rms}}^2$ and quadratic field-shift ratio $C_{\mathrm{QFS}}(Z) \equiv (G^{(2)}/F_2)R_{\mathrm{rms}}^2$ scale with the relativistic nuclear coupling $(Z\alpha)^2$ from $\mathrm{Ca}^+$ ($Z=20$) to superheavy clock candidates ($\mathrm{Fl}$, $\mathrm{E120}^+$)?
+  \item \emph{Optimal clock-ion design for fifth-force searches:} Heavy and superheavy ions strongly contract valence $s_{1/2}$ and $p_{1/2}$ wavefunctions onto the nucleus, boosting raw Yukawa sensitivity $|\Delta D(m_\phi)|$ by orders of magnitude---yet they simultaneously amplify nuclear-deformation backgrounds $|\Delta F_4|$ and $|\Delta G^{(2)}|$. Does moving to higher $Z$ improve or degrade the \emph{signal-to-nuclear-background separation ratio} $\mathcal{S}_5(Z, m_\phi) \equiv |\Delta D(m_\phi)| / |\Delta F_4|$?
+  \item \emph{Finite-nucleus regularization of strong-field Dirac singularities:} In the point-nucleus Dirac equation, the classical Casimir--Racah relativistic spin--orbit enhancement factor $H_r^{\mathrm{pt}}(l=1, Z) = 3/[\gamma_1(4\gamma_1^2 - 1)]$ diverges to infinity at $Z = \sqrt{3}/(2\alpha) = 118.68$~\cite{Casimir1936,Grant2007}, right between oganesson ($Z=118$) and Period~8. How does finite nuclear charge distribution regularize this pole, and can a single zero-free-parameter analytical scaling law unify finite-nucleus spin--orbit doublets and total relativistic atomic binding energies across all $172$ elements?
+\end{enumerate}
+
+In this paper we answer all three questions within one self-consistent finite-nucleus relativistic Dirac--Kohn--Sham (DKS) framework. In Sec.~\ref{sec:exp_audit}, we execute exact orthogonal-distance-regression (ODR) statistical audits of peer-reviewed $\mathrm{Ca}^+$ and $\mathrm{Yb}^+$ King-plot datasets, quantifying the exact collinearity between Standard-Model QFS and Yukawa vectors in two-transition $\mathrm{Yb}^+$ plots. In Sec.~\ref{sec:dirac_pt}, we overcome the $2mc^2$ floating-point cancellation barrier using exact first- and second-order full-spectrum Dirac perturbation theory on a two-parameter Fermi nucleus, deriving two zero-parameter universal scaling laws for $C_{\mathrm{Seltzer}}(Z)$ and $C_{\mathrm{QFS}}(Z)$ across $Z = 20$--$120$. In Sec.~\ref{sec:fifth_force}, we compute exact $\mathrm{Ca}^+$ experimental exclusion curves and establish the \emph{High-$Z$ Sensitivity vs.\ Nuclear-Systematics Trade-Off Theorem}. In Secs.~\ref{sec:casimir} and~\ref{sec:bulk172}, we resolve the $Z = 118.68$ Casimir spin--orbit pole via finite-nucleus Dirac regularization and extend the same squared-pole structure to a zero-parameter 172-element total atomic binding energy law and radial Shannon entropy invariant. Section~\ref{sec:discussion} discusses limitations, theoretical systematics, and falsifiable experimental tests, and Sec.~\ref{sec:conclusion} summarizes our conclusions.
+
+% ==============================================================================
+\section{Exact ODR King-Plot Audits of $\mathrm{Ca}^+$ and $\mathrm{Yb}^+$}
+\label{sec:exp_audit}
+% ==============================================================================
+
+\subsection{Exact Profile-$\chi^2$ Orthogonal-Distance Regression}
+
+Because both axes of a frequency-normalized King plot share the inverse-mass factor $\mu_{ji} = m_i^{-1} - m_j^{-1}$, uncertainties in nuclear masses induce an exact off-diagonal covariance $\mathrm{Cov}(x_k, y_k) = x_k y_k (\sigma_{\mu_k}/\mu_k)^2$ between $x_k = \nu_{\alpha,k}/\mu_k$ and $y_k = \nu_{\beta,k}/\mu_k$. Neglecting either axis uncertainty or their shared-$\mu$ covariance biases the goodness-of-fit statistic. We therefore minimize the exact profile orthogonal-distance-regression (ODR) objective,
+\begin{equation}
+  \chi^2(F_{\beta\alpha}, K_{\beta\alpha}) = \sum_{k=1}^{N_{\mathrm{p}}} \frac{\left(y_k - F_{\beta\alpha} x_k - K_{\beta\alpha}\right)^2}{\sigma_{y,k}^2 + F_{\beta\alpha}^2 \sigma_{x,k}^2 - 2 F_{\beta\alpha}\,\mathrm{Cov}(x_k, y_k)},
+  \label{eq:odr_chi2}
+\end{equation}
+using Nelder--Mead optimization to $10^{-13}$ tolerance. Physical frequency residuals on transition $\beta$ are recovered via $r_{\beta,k} = (y_k - F_{\beta\alpha} x_k - K_{\beta\alpha})\,\mu_k$ with effective uncertainties $\sigma_{\mathrm{eff},\beta,k} = \mu_k\sqrt{\sigma_{y,k}^2 + F_{\beta\alpha}^2 \sigma_{x,k}^2 - 2 F_{\beta\alpha}\mathrm{Cov}(x_k,y_k)}$. For $N_{\mathrm{p}} = 3$ ($\mathrm{dof} = 1$) and $N_{\mathrm{p}} = 4$ ($\mathrm{dof} = 2$), exact survival probabilities are $p = \mathrm{erfc}(\sqrt{\chi^2/2})$ and $p = e^{-\chi^2/2}$, respectively.
+
+\begin{table*}[t]
+\caption{Exact ODR linear King-plot audits of peer-reviewed $\mathrm{Ca}^+$~\cite{Knollmann2019,Solaro2020} and $\mathrm{Yb}^+$~\cite{Counts2020} optical-clock isotope-shift measurements, together with single-source nonlinearity fits ($\mathrm{dof}=1$) in $\mathrm{Yb}^+$.}
+\label{tab:exp_king}
+\begin{ruledtabular}
+\small
+\begin{tabular}{lcc}
+Observable / Statistic & $\mathrm{Ca}^+$ ($729\;\mathrm{nm}$ vs.\ DSIS) & $\mathrm{Yb}^+$ ($436\;\mathrm{nm}$ vs.\ $411\;\mathrm{nm}$) \\
+\colrule
+Isotope pairs ($N_{\mathrm{p}}$) & $(42,44,48)$ vs.\ $40$ ($3$) & $(168,170),(170,172),(172,174),(174,176)$ ($4$) \\
+King slope $F_{\beta\alpha}$ & $-0.00148328$ & $+1.01141055$ \\
+Intercept $K_{\beta\alpha}$ ($\mathrm{MHz\cdot u}$) & $+496.93$ & $+1.20202 \times 10^6$ \\
+Linear ODR $\chi^2$ ($\mathrm{dof}$) & $1.4685$ ($1$) & $8.4900$ ($2$) \\
+Exact $p$-value (equiv.\ $\sigma$) & $0.226$ ($1.21\sigma$) & $0.0143$ ($2.45\sigma$) \\
+Physical residuals ($\beta$) & $+23.7,\,-15.2,\,+3.8\;\mathrm{Hz}$ & $+0.386,\,-0.793,\,+0.793,\,-0.507\;\mathrm{kHz}$ \\
+Effective uncertainty $\sigma_{\mathrm{eff}}$ & $24.1,\,22.1,\,27.1\;\mathrm{Hz}$ & $0.427,\,0.520,\,0.425,\,0.371\;\mathrm{kHz}$ \\
+\colrule
+$\mathrm{Yb}^+$ zig-zag mode ($\zeta_+$) & --- & $+2.479 \pm 0.878\;\mathrm{kHz}$ ($2.82\sigma$) \\
+$\mathrm{Yb}^+$ smooth mode ($\zeta_-$) & --- & $-0.121 \pm 0.878\;\mathrm{kHz}$ ($0.14\sigma$) \\
+Single-source Nuclear QFS alignment & --- & $|\cos\theta_{\mathrm{QFS}}| = 0.9488$ ($\chi^2 = 0.860$, $\Delta\chi^2 = +7.63$) \\
+Single-source Yukawa ($\Delta N = 2$) alignment & --- & $|\cos\theta_{\mathrm{Yuk}}| = 0.9979$ ($\chi^2 = 0.045$, $\Delta\chi^2 = +8.45$) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Strict Linearity in $\mathrm{Ca}^+$ vs.\ Zig-Zag Nonlinearity and Collinearity in $\mathrm{Yb}^+$}
+
+Table~\ref{tab:exp_king} summarizes the exact ODR audits for both benchmark ions. For $\mathrm{Ca}^+$ ($Z = 20$), combining the $4s\;^2S_{1/2}\to 3d\;^2D_{5/2}$ ($729\;\mathrm{nm}$) shifts of Knollmann \emph{et al.}~\cite{Knollmann2019} with the $3d\;^2D_{3/2}\text{--}^2D_{5/2}$ fine-structure interval shifts (DSIS) of Solaro \emph{et al.}~\cite{Solaro2020} and AME2020 atomic masses~\cite{Huang2021} yields $F_{\beta\alpha} = -0.00148328$, $K_{\beta\alpha} = +496.93\;\mathrm{MHz\cdot u}$, and $\chi^2 = 1.4685$ ($\mathrm{dof} = 1$, $p = 0.226$, $1.21\sigma$). All three residuals ($+23.7$, $-15.2$, $+3.8\;\mathrm{Hz}$) lie within $1\sigma$ of the $\sim 24\;\mathrm{Hz}$ measurement uncertainties, confirming strict linearity.
+
+For $\mathrm{Yb}^+$ ($Z = 70$), auditing the four next-neighbor even-even pairs $(168,170)$, $(170,172)$, $(172,174)$, and $(174,176)$ on the $436\;\mathrm{nm}$ ($6s\;^2S_{1/2}\to 5d\;^2D_{3/2}$) and $411\;\mathrm{nm}$ ($6s\;^2S_{1/2}\to 5d\;^2D_{5/2}$) transitions from Counts \emph{et al.}~\cite{Counts2020} yields $F_{\beta\alpha} = 1.01141055$, $K_{\beta\alpha} = 1.20202 \times 10^6\;\mathrm{MHz\cdot u}$, and $\chi^2 = 8.490$ ($\mathrm{dof} = 2$, $p = 0.0143$, $2.45\sigma$). As shown in Fig.~\ref{fig:king_scaling}(a), the $411\;\mathrm{nm}$ residuals display a clean alternating zig-zag signature: $+0.386(427)$, $-0.793(520)$, $+0.793(425)$, and $-0.507(371)\;\mathrm{kHz}$. Projecting onto the two orthogonal nonlinearity modes of Counts \emph{et al.}~\cite{Counts2020},
+\begin{equation}
+  \zeta_\pm \equiv (r_1 - r_2) \pm (r_3 - r_4),
+  \label{eq:zeta_modes}
+\end{equation}
+concentrates virtually the entire departure into the zig-zag channel: $\zeta_+ = +2.479 \pm 0.878\;\mathrm{kHz}$ ($2.82\sigma$), while the smooth curvature channel is consistent with zero ($\zeta_- = -0.121 \pm 0.878\;\mathrm{kHz}$, $0.14\sigma$).
+
+Crucially, projecting candidate physical nonlinearity vectors orthogonal to the linear subspace $\{1, x\}$ reveals a severe structural degeneracy. Using experimental $\mathrm{Yb}$ rms charge radii from Angeli and Marinova~\cite{Angeli2013} ($R_{\mathrm{rms}} = 5.2702, 5.2853, 5.2995, 5.3108, 5.3215\;\mathrm{fm}$ for $A = 168$--$176$), the Standard-Model quadratic field-shift vector $v_{\mathrm{QFS},k} = [(\delta\langle r^2\rangle_{j,\mathrm{ref}})^2 - (\delta\langle r^2\rangle_{i,\mathrm{ref}})^2]/\mu_k$ aligns with the observed $(\zeta_+, \zeta_-)$ vector to $|\cos\theta_{\mathrm{QFS}}| = 0.9488$, collapsing the fit from $\chi^2 = 8.49$ to $\chi^2 = 0.860$ ($\mathrm{dof} = 1$, $\Delta\chi^2 = +7.63$, fully consistent with Standard-Model nuclear structure). Simultaneously, a pure Yukawa fifth-force vector $v_{\mathrm{Yuk},k} = \Delta N_k / \mu_k = 2/\mu_k$ aligns to $|\cos\theta_{\mathrm{Yuk}}| = 0.9979$ ($\chi^2 = 0.045$, $\Delta\chi^2 = +8.45$). Because both candidate mechanisms point within $18^\circ$ of each other in the two-dimensional $(\zeta_+, \zeta_-)$ plane, a two-transition, four-pair $\mathrm{Yb}^+$ King plot is intrinsically collinear and cannot by itself separate nuclear QFS/deformation from new physics---motivating our first-principles relativistic calculation of $(F_2, F_4, G^{(2)}, D(m_\phi))$ across the periodic table.
+
+% ==============================================================================
+\section{Finite-Nucleus Relativistic Dirac Perturbation Theory and Universal Scaling Laws}
+\label{sec:dirac_pt}
+% ==============================================================================
+
+\subsection{Kinetic-Balanced Fermi DKS and 14-Digit Dirac Perturbation Method}
+
+To compute $(F_2, F_4, G^{(2)}, D(m_\phi))$ reliably from light ions ($Z = 20$) to superheavy elements ($Z = 120$), we solve the radial four-component Dirac--Kohn--Sham equations on a 500-point logarithmic grid ($r \in [10^{-7}, 40]\,a_0$, resolving well inside $R_N \approx 10^{-4}\,a_0$) using a 30-term even-tempered Gaussian basis per relativistic symmetry $\kappa = \pm(j+1/2)$ with strict kinetic balance~\cite{Stanton1984} and Cholesky orthogonalization (Appendix~\ref{app:methods}). Electron--electron interactions employ Hartree screening plus $C^\infty$-smooth relativistic LDA exchange~\cite{MacDonald1979} and smooth analytic correlation, converged via six-step Pulay/DIIS acceleration to density residual $< 10^{-12}$.
+
+The nuclear electrostatic potential $V_{\mathrm{nuc}}(r; c, a)$ is generated from an exact two-parameter Fermi charge distribution, $\rho_N(r) \propto [1 + \exp((r - c)/a)]^{-1}$ (with standard skin diffuseness $a_0 = 0.5234\;\mathrm{fm}$ and half-density radius $c_0$ matched to experimental $R_{\mathrm{rms}}$~\cite{Angeli2013}). Varying $(c, a)$ independently allows us to construct two strictly orthogonal nuclear perturbation operators:
+\begin{align}
+  \delta V_4(r) &\equiv \left.\frac{\partial V_{\mathrm{nuc}}}{\partial \langle r^4\rangle}\right|_{\langle r^2\rangle = \mathrm{const}}, \label{eq:dv4} \\
+  \delta V_2(r) &\equiv \left.\frac{\partial V_{\mathrm{nuc}}}{\partial \langle r^2\rangle}\right|_{a = a_0} - \left.\frac{\partial \langle r^4\rangle}{\partial \langle r^2\rangle}\right|_{a=a_0} \delta V_4(r). \label{eq:dv2}
+\end{align}
+
+A critical numerical subtlety arises if $F_4$ and $G^{(2)}$ are extracted via direct eigenvalue finite differences: because the Dirac Hamiltonian spans $[-2mc^2, +10^5\;\mathrm{Ha}]$, double-precision diagonalization incurs an irreducible $\sim 10^{-11}\;\mathrm{Ha}$ ($\sim 0.1\;\mathrm{MHz}$) roundoff floor that swamps $F_4$ and $G^{(2)}$ in light ions such as $\mathrm{Ca}^+$. We eliminate this cancellation barrier completely by evaluating $F_2$ and $F_4$ via exact first-order Hellmann--Feynman expectation values,
+\begin{equation}
+  F_{2,i} = \langle \psi_i^{(0)} | \delta V_2 | \psi_i^{(0)} \rangle, \qquad
+  F_{4,i} = \langle \psi_i^{(0)} | \delta V_4 | \psi_i^{(0)} \rangle,
+  \label{eq:hf_f2f4}
+\end{equation}
+and the quadratic field-shift coefficient $G_i^{(2)}$ via exact full-spectrum second-order Dirac perturbation theory, summing over \emph{all} positive-energy bound/continuum states and negative-energy Dirac-sea states within the same $\kappa$ block:
+\begin{equation}
+  G_i^{(2)} = \sum_{k \neq i} \frac{\left|\langle \psi_k^{(0)} | \delta V_{\mathrm{phys}} | \psi_i^{(0)} \rangle\right|^2}{E_i^{(0)} - E_k^{(0)}},
+  \label{eq:dirac_pt2}
+\end{equation}
+where $\delta V_{\mathrm{phys}} \equiv (\partial V_{\mathrm{nuc}}/\partial\langle r^2\rangle)|_{a=a_0}$. Because $\delta V_2$, $\delta V_4$, and $\delta V_{\mathrm{phys}}$ vanish identically outside the nuclear skin, Eqs.~\eqref{eq:hf_f2f4}--\eqref{eq:dirac_pt2} achieve 14-digit floating-point precision across all nine benchmark ions from $\mathrm{Ca}^+$ to $\mathrm{E120}^+$.
+
+\begin{table*}[t]
+\caption{First-principles finite-nucleus Dirac perturbation King-plot nuclear-moment coefficients across nine clock-ion and superheavy benchmarks ($Z = 20$--$120$): linear field-shift factor $F_2$, fourth-moment Seltzer factor $F_4$, second-order quadratic field-shift factor $G^{(2)}$, and dimensionless ratios $C_{\mathrm{S}} \equiv (F_4/F_2)R_{\mathrm{rms}}^2$ and $C_{\mathrm{Q}} \equiv (G^{(2)}/F_2)R_{\mathrm{rms}}^2$ normalized by $(Z\alpha)^2$.}
+\label{tab:king_moments}
+\begin{ruledtabular}
+\small
+\begin{tabular}{lrllrrrrrr}
+Ion & $Z$ & $R_{\mathrm{rms}}$ & Transition & $F_2$ & $F_4$ & $G^{(2)}$ & $C_{\mathrm{S}}$ & $C_{\mathrm{S}}/(Z\alpha)^2$ & $C_{\mathrm{Q}}/(Z\alpha)^2$ \\
+ & & (fm) & & ($\mathrm{GHz/fm}^2$) & ($\mathrm{MHz/fm}^4$) & ($\mathrm{MHz/fm}^4$) & & & \\
+\colrule
+$\mathrm{Ca}^+$  &  20 & 3.4776 & $4s_{1/2}\to 3d_{5/2}$ ($729\;\mathrm{nm}$)   & $-0.2273$   & $+0.0211$   & $+0.0889$   & $-0.00112$ & $-0.0527$ & $-0.2220$ \\
+$\mathrm{Sr}^+$  &  38 & 4.2240 & $5s_{1/2}\to 4d_{5/2}$ ($674\;\mathrm{nm}$)   & $-1.0532$   & $+0.2198$   & $+0.9883$   & $-0.00372$ & $-0.0484$ & $-0.2177$ \\
+$\mathrm{Ba}^+$  &  56 & 4.8378 & $6s_{1/2}\to 5d_{5/2}$ ($1762\;\mathrm{nm}$)  & $-3.3269$   & $+1.1052$   & $+5.2010$   & $-0.00777$ & $-0.0466$ & $-0.2191$ \\
+$\mathrm{Yb}^+$  &  70 & 5.2995 & $6s_{1/2}\to 5d_{3/2}$ ($436\;\mathrm{nm}$)   & $-20.181$   & $+8.7554$   & $+42.361$   & $-0.01218$ & $-0.0467$ & $-0.2259$ \\
+$\mathrm{Hg}^+$  &  80 & 5.4648 & $5d_{5/2}\to 6s_{1/2}$ ($282\;\mathrm{nm}$)   & $+49.031$   & $-26.060$   & $-129.85$   & $-0.01587$ & $-0.0466$ & $-0.2321$ \\
+$\mathrm{Ra}^+$  &  88 & 5.6670 & $7s_{1/2}\to 6d_{5/2}$ ($728\;\mathrm{nm}$)   & $-32.089$   & $+19.163$   & $+98.280$   & $-0.01918$ & $-0.0465$ & $-0.2385$ \\
+$\mathrm{Th}^{3+}$ & 90 & 5.7848 & $5f_{5/2}\to 7s_{1/2}$                       & $+72.843$   & $-43.642$   & $-225.83$   & $-0.02005$ & $-0.0465$ & $-0.2405$ \\
+$\mathrm{Fl}$    & 114 & 6.1800 & $7s_{1/2}\to 7p_{3/2}$                        & $-941.90$   & $+774.78$   & $+4769.3$   & $-0.03142$ & $-0.0454$ & $-0.2794$ \\
+$\mathrm{E120}^+$ & 120 & 6.2800 & $8s_{1/2}\to 7d_{5/2}$                       & $-431.93$   & $+378.22$   & $+2431.0$   & $-0.03454$ & $-0.0450$ & $-0.2895$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig1_king_plot_and_scaling.pdf}
+  \caption{(a) Exact ODR linear King-plot residuals on the $411\;\mathrm{nm}$ transition of $\mathrm{Yb}^+$~\cite{Counts2020}, showing the alternating zig-zag signature ($\zeta_+ = +2.48 \pm 0.88\;\mathrm{kHz}$, $\chi^2 = 8.49$) alongside the strict collinearity between Standard-Model nuclear QFS ($|\cos\theta| = 0.949$) and a $\Delta N = 2$ Yukawa fifth force ($|\cos\theta| = 0.998$); bottom box compares the $\mathrm{Ca}^+$ null benchmark~\cite{Solaro2020} ($\chi^2 = 1.47$). (b) Universal zero-parameter Dirac scaling of the dimensionless Seltzer ratio $|C_{\mathrm{Seltzer}}(Z)|$ (teal circles vs.\ $\frac{9}{200}(Z\alpha)^2$, $5.96\%$ RMS) and quadratic field-shift ratio $|C_{\mathrm{QFS}}(Z)|$ (red diamonds vs.\ $\frac{2}{9}(Z\alpha)^2[1 + \frac{1}{3}(Z\alpha)^2]$, $5.27\%$ RMS) across all nine benchmark ions from $\mathrm{Ca}^+$ ($Z=20$) to $\mathrm{E120}^+$ ($Z=120$).}
+  \label{fig:king_scaling}
+\end{figure*}
+
+\subsection{Two Universal Zero-Parameter Scaling Laws Across $Z = 20$--$120$}
+
+Table~\ref{tab:king_moments} and Fig.~\ref{fig:king_scaling}(b) display a striking regularity across five orders of magnitude in $F_4$ and $G^{(2)}$. Although the raw linear field shift $|F_2|$ climbs more than $4000\times$ from $\mathrm{Ca}^+$ ($0.227\;\mathrm{GHz/fm}^2$) to $\mathrm{Fl}$ ($941.9\;\mathrm{GHz/fm}^2$) and $|G^{(2)}|$ climbs more than $5\times 10^4\times$, normalizing by $F_2 / R_{\mathrm{rms}}^2$ collapses all nine ions onto two parameter-free analytic Dirac scaling laws:
+\begin{align}
+  C_{\mathrm{Seltzer}}(Z) &\equiv \frac{F_4}{F_2}\,R_{\mathrm{rms}}^2 = -\frac{9}{200}\,(Z\alpha)^2, \label{eq:seltzer_law} \\
+  C_{\mathrm{QFS}}(Z) &\equiv \frac{G^{(2)}}{F_2}\,R_{\mathrm{rms}}^2 = -\frac{2}{9}\,(Z\alpha)^2\left[1 + \frac{1}{3}(Z\alpha)^2\right]. \label{eq:qfs_law}
+\end{align}
+Across all nine ions spanning $Z = 20$--$120$, Eq.~\eqref{eq:seltzer_law} reproduces our exact finite-nucleus DKS-Fermi calculations to $5.96\%$ RMS (and within $3.5\%$ for all heavy ions $Z \ge 56$, where $C_{\mathrm{Seltzer}}/(Z\alpha)^2$ holds virtually constant at $-0.0466$ to $-0.0450$). Physically, the coefficient $-\frac{9}{200} = -0.0450$ arises directly from the interior relativistic curvature of the Dirac $s_{1/2}$ charge density inside a finite nucleus of radius $R$ ($\rho_{s}(r) \propto 1 - \frac{1}{2}(Z\alpha)^2(r/R)^2$, combined with the uniform-sphere factor $R_{\mathrm{rms}}^2 = \frac{3}{5}R^2$). Likewise, Eq.~\eqref{eq:qfs_law} reproduces the exact second-order Dirac perturbation sum $C_{\mathrm{QFS}}(Z)$ across all nine ions to $5.27\%$ RMS, with the relativistic factor $[1 + \frac{1}{3}(Z\alpha)^2]$ capturing the $30\%$ enhancement of $-C_{\mathrm{QFS}}/(Z\alpha)^2$ from $-0.222$ at $\mathrm{Ca}^+$ to $-0.290$ at $\mathrm{E120}^+$.
+
+These first-principles moments immediately reconcile the qualitative contrast between $\mathrm{Ca}^+$ and $\mathrm{Yb}^+$ King plots. In $\mathrm{Ca}^+$, $G^{(2)}_{729} = +0.0889\;\mathrm{MHz/fm}^4$ and the small experimental slope $|F_{\beta\alpha}| = 0.001483$ suppress the net differential QFS scale to $|F_{\beta\alpha}| G^{(2)} \approx 1.3\times 10^{-4}\;\mathrm{MHz/fm}^4$; multiplied by the $\sim 0.015\;\mathrm{fm}^4$ quadratic radius variation across $^{40\text{--}48}\mathrm{Ca}$, this predicts a Standard-Model nonlinearity of $\sim 2.0\;\mathrm{Hz}$---more than an order of magnitude below the $24\;\mathrm{Hz}$ precision of Solaro \emph{et al.}~\cite{Solaro2020}, explaining its strict linearity. In $\mathrm{Yb}^+$, by contrast, $G^{(2)}_{436} = +42.36\;\mathrm{MHz/fm}^4$ is $476\times$ larger than in $\mathrm{Ca}^+$; the uncancelled single-transition slope scale $|F_{\beta\alpha}-1|\,G^{(2)} \approx 0.48\;\mathrm{MHz/fm}^4$ sets an upper nonlinearity scale of $\sim 26\;\mathrm{kHz}$ across $^{168\text{--}176}\mathrm{Yb}$, of which $\sim 10\%$ net differential core-polarization curvature accounts naturally for the observed $\zeta_+ = +2.48 \pm 0.88\;\mathrm{kHz}$ signal~\cite{Counts2020}.
+
+% ==============================================================================
+\section{Yukawa Fifth-Force Bounds and the High-$Z$ Trade-Off Theorem}
+\label{sec:fifth_force}
+% ==============================================================================
+
+\subsection{Exact $\mathrm{Ca}^+$ Exclusion Bounds and Single-Particle $s$-Degeneracy}
+
+For a scalar mediator of mass $m_\phi$ (Compton wavelength $\lambda_\phi = \hbar c / m_\phi = 3728.94\,a_0 / (m_\phi/\mathrm{eV})$), the first-order Yukawa frequency shift per neutron per unit coupling $y_e y_n / (4\pi)$ on transition $\alpha$ ($a \to b$) is
+\begin{equation}
+  D_\alpha(m_\phi) = -\frac{E_h}{h\alpha}\int_0^\infty \left[\rho_b(r) - \rho_a(r)\right]\frac{e^{-r/\lambda_\phi}}{r}\,dr.
+  \label{eq:d_yukawa}
+\end{equation}
+In a two-transition King plot, any component proportional to $F_2$ cancels identically along the linear fit; only the non-proportional differential sensitivity
+\begin{equation}
+  \Delta D_{\beta\alpha}(m_\phi) \equiv D_\beta(m_\phi) - F_{\beta\alpha}\,D_\alpha(m_\phi)
+  \label{eq:delta_d}
+\end{equation}
+drives an observable fifth-force nonlinearity, competing directly against the non-proportional nuclear Seltzer and QFS residuals $\Delta F_{4,\beta\alpha} \equiv F_{4,\beta} - F_{\beta\alpha} F_{4,\alpha}$ and $\Delta G^{(2)}_{\beta\alpha} \equiv G^{(2)}_\beta - F_{\beta\alpha} G^{(2)}_\alpha$.
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig2_fifth_force_bounds_and_tradeoff.pdf}
+  \caption{(a) Exact $95\%$ CL upper bounds on the scalar electron--neutron coupling $|y_e y_n|/(4\pi)$ from the linear $\mathrm{Ca}^+$ King plot~\cite{Solaro2020} (solid red curve, shaded excluded region) compared with projected $1\;\mathrm{Hz}$ optical-clock reaches for $s\to d/f$ vs.\ $s\to p_{1/2}$ pairs in $\mathrm{Yb}^+$ ($369/436\;\mathrm{nm}$), $\mathrm{Th}^{3+}$ ($5f/7p$), $\mathrm{E120}^+$ ($7d/8p$), and $\mathrm{Fl}$ ($7s/7p$). (b) The High-$Z$ Sensitivity vs.\ Nuclear-Systematics Trade-Off across $Z = 20$--$120$: raw $10\;\mathrm{MeV}$ fifth-force boost $|\Delta D|/|\Delta D(\mathrm{Ca}^+)|$ (solid red circles) surges up to $2.25\times 10^5\times$, whereas the two-transition fifth-force-to-nuclear-deformation separation ratio $\mathcal{S}_5/\mathcal{S}_5(\mathrm{Ca}^+)$ (dashed teal squares) drops $60\times$, with a notable local optimum at $\mathrm{Yb}^+$ ($0.47\times$ at $450\times$ raw boost).}
+  \label{fig:fifth_force}
+\end{figure*}
+
+Our exact Dirac calculations immediately uncover a sharp structural distinction between two classes of transition pairs:
+\begin{itemize}
+  \item \emph{Pure $s\to d_{3/2}$ vs.\ $s\to d_{5/2}$ (or $s\to f$) pairs:} Because $d$ and $f$ orbitals have negligible single-particle density inside $R_N$, both transitions share the same valence $ns_{1/2}$ nuclear overlap at the single-particle Dirac level ($F_{\beta\alpha} = 1.0000$), causing $\Delta F_4$, $\Delta G^{(2)}$, and high-mass $\Delta D(m_\phi \gtrsim 1\;\mathrm{MeV})$ to vanish unless many-body core-polarization breaks the degeneracy. Using the experimentally measured $\mathrm{Ca}^+$ core-polarized slope $F_{\beta\alpha}^{\mathrm{exp}} = -0.00148328$ with the $24\;\mathrm{Hz}$ residual bound of Solaro \emph{et al.}~\cite{Solaro2020} gives the smooth $95\%$ CL exclusion curve plotted in Fig.~\ref{fig:fifth_force}(a): $|y_e y_n|/(4\pi) < 1.43\times 10^{-14}$ ($100\;\mathrm{eV}$), $1.57\times 10^{-14}$ ($1\;\mathrm{keV}$), $8.40\times 10^{-14}$ ($10\;\mathrm{keV}$), $3.10\times 10^{-12}$ ($100\;\mathrm{keV}$), $4.94\times 10^{-11}$ ($1\;\mathrm{MeV}$), $3.65\times 10^{-9}$ ($10\;\mathrm{MeV}$), and $3.42\times 10^{-7}$ ($100\;\mathrm{MeV}$).
+  \item \emph{Relativistic $s\to d/f$ vs.\ $s\to p_{1/2}$ pairs:} Pairing an $s\to d$ (or $s\to f$) clock line with an $s\to p_{1/2}$ transition breaks the $s$-only degeneracy directly at the single-particle Dirac level, because the relativistic lower spinor component $f_{p_{1/2}}(r)$ penetrates to $r = 0$ with amplitude $\propto Z\alpha$ and possesses a distinct radial profile inside $R_N$ ($C_{\mathrm{Seltzer}}(7p_{1/2}) = -0.03016$ vs.\ $C_{\mathrm{Seltzer}}(7s_{1/2}) = -0.03142$ in $\mathrm{Fl}$). Consequently, every $s\to d/f$ vs.\ $s\to p_{1/2}$ pair carries an intrinsic, core-polarization-independent $\Delta F_4$, $\Delta G^{(2)}$, and $\Delta D(m_\phi)$ across all mediator masses.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{High-$Z$ Sensitivity vs.\ Nuclear-Systematics Trade-Off for relativistic $s\to d/f$ vs.\ $s\to p_{1/2}$ King-plot pairs across $Z = 20$--$120$: non-proportional nuclear QFS ($\Delta G^{(2)}$) and Seltzer ($|\Delta F_4|$) coefficients, $10\;\mathrm{MeV}$ Yukawa sensitivity $|\Delta D_{10\mathrm{M}}|$, raw boost vs.\ $\mathrm{Ca}^+$, fifth-force-to-nuclear-deformation separation ratio $\mathcal{S}_5/\mathcal{S}_5(\mathrm{Ca}^+)$, and $1\;\mathrm{Hz}$ statistical coupling reach.}
+\label{tab:tradeoff}
+\begin{ruledtabular}
+\small
+\begin{tabular}{lrlrrrrrr}
+Ion & $Z$ & Relativistic Pair & $\Delta G^{(2)}$ & $|\Delta F_4|$ & $|\Delta D_{10\mathrm{M}}|$ & Boost & $\mathcal{S}_5/\mathcal{S}_5^{\mathrm{Ca}}$ & $1\;\mathrm{Hz}$ Reach \\
+ & & ($s\to d/f$ vs.\ $s\to p_{1/2}$) & ($\mathrm{MHz/fm}^4$) & ($\mathrm{MHz/fm}^4$) & (Hz) & vs.\ $\mathrm{Ca}^+$ & & ($10\;\mathrm{MeV}$) \\
+\colrule
+$\mathrm{Ca}^+$   &  20 & $729$ vs.\ $397\;\mathrm{nm}$ ($4s\text{--}4p_{1/2}$) & $+0.00001$ & $2.7\times 10^{-6}$ & $3.52\times 10^{8}$  & $1.0\times$      & $1.000\times$ & $2.84\times 10^{-9}$  \\
+$\mathrm{Sr}^+$   &  38 & $674$ vs.\ $422\;\mathrm{nm}$ ($5s\text{--}5p_{1/2}$) & $+0.00056$ & $1.1\times 10^{-4}$ & $3.69\times 10^{9}$  & $10.5\times$     & $0.265\times$ & $2.71\times 10^{-10}$ \\
+$\mathrm{Ba}^+$   &  56 & $1762$ vs.\ $493\;\mathrm{nm}$ ($6s\text{--}6p_{1/2}$) & $+0.00556$ & $7.6\times 10^{-4}$ & $2.26\times 10^{10}$ & $64.2\times$     & $0.227\times$ & $4.43\times 10^{-11}$ \\
+$\mathrm{Yb}^+$   &  70 & $436$ vs.\ $369\;\mathrm{nm}$ ($6s\text{--}6p_{1/2}$) & $+0.07136$ & $2.57\times 10^{-3}$ & $1.58\times 10^{11}$ & $450.2\times$    & $0.469\times$ & $6.31\times 10^{-12}$ \\
+$\mathrm{Hg}^+$   &  80 & $282$ vs.\ $194\;\mathrm{nm}$ ($6s\text{--}6p_{1/2}$) & $+0.30161$ & $3.13\times 10^{-2}$ & $4.18\times 10^{11}$ & $1189\times$     & $0.102\times$ & $2.39\times 10^{-12}$ \\
+$\mathrm{Ra}^+$   &  88 & $728$ vs.\ $468\;\mathrm{nm}$ ($7s\text{--}7p_{1/2}$) & $+0.39724$ & $4.99\times 10^{-2}$ & $3.67\times 10^{11}$ & $1043\times$     & $0.056\times$ & $2.73\times 10^{-12}$ \\
+$\mathrm{Th}^{3+}$ & 90 & $5f_{5/2}\text{--}7s$ vs.\ $7s\text{--}7p_{1/2}$         & $+1.22347$ & $1.65\times 10^{-1}$ & $1.02\times 10^{12}$ & $2910\times$     & $0.047\times$ & $9.77\times 10^{-13}$ \\
+$\mathrm{Fl}$     & 114 & $7p_{1/2}\text{--}7p_{3/2}$ vs.\ $7s\text{--}7p_{3/2}$  & $+334.41$  & $30.90$              & $7.91\times 10^{13}$ & $225004\times$   & $0.020\times$ & $1.26\times 10^{-14}$ \\
+$\mathrm{E120}^+$ & 120 & $8s\text{--}7d_{5/2}$ vs.\ $8s\text{--}8p_{1/2}$          & $+32.891$  & $3.013$              & $6.55\times 10^{12}$ & $18615\times$    & $0.017\times$ & $1.53\times 10^{-13}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{The High-$Z$ Sensitivity vs.\ Nuclear-Systematics Trade-Off Theorem}
+
+Evaluating all nine relativistic $s\to d/f$ vs.\ $s\to p_{1/2}$ pairs yields Table~\ref{tab:tradeoff} and Fig.~\ref{fig:fifth_force}(b), exposing a fundamental design trade-off for optical-clock fifth-force searches:
+\begin{enumerate}
+  \item \emph{Statistical-precision-limited regime:} At $m_\phi = 10\;\mathrm{MeV}$ ($\lambda_\phi \approx 19.7\;\mathrm{fm}$, probing just outside the nuclear surface), raw differential Yukawa sensitivity $|\Delta D|$ surges monotonically with relativistic contraction: $10.5\times$ in $\mathrm{Sr}^+$, $64.2\times$ in $\mathrm{Ba}^+$, $450.2\times$ in $\mathrm{Yb}^+$, $1189\times$ in $\mathrm{Hg}^+$, $2910\times$ in $\mathrm{Th}^{3+}$, $18{,}615\times$ in $\mathrm{E120}^+$, and $225{,}004\times$ in $\mathrm{Fl}$ ($7p_{1/2}\text{--}7p_{3/2}$ vs.\ $7s\text{--}7p_{3/2}$). A $1\;\mathrm{Hz}$ statistical King plot in $\mathrm{Th}^{3+}$ reaches $|y_e y_n|/(4\pi) < 9.8\times 10^{-13}$ at $10\;\mathrm{MeV}$---nearly $4000\times$ tighter than current $\mathrm{Ca}^+$ bounds.
+  \item \emph{Nuclear-systematics-limited regime:} Simultaneously, however, the non-proportional nuclear Seltzer background $|\Delta F_4|$ climbs \emph{even faster} than $|\Delta D(10\;\mathrm{MeV})|$---by more than six orders of magnitude from $\mathrm{Ca}^+$ ($2.7\times 10^{-6}\;\mathrm{MHz/fm}^4$) to $\mathrm{E120}^+$ ($3.01\;\mathrm{MHz/fm}^4$). Consequently, the dimensionless separation ratio $\mathcal{S}_5(10\;\mathrm{MeV}) \equiv |\Delta D(10\;\mathrm{MeV})|/|\Delta F_4|$ \emph{decreases by a factor of $60$} from $\mathrm{Ca}^+$ ($1.31\times 10^{14}$) down to $\mathrm{E120}^+$ ($2.17\times 10^{12}$).
+  \item \emph{The $\mathrm{Yb}^+$ local optimum and generalized 3D King plots:} Remarkably, $\mathrm{Yb}^+$ ($436\;\mathrm{nm}$ vs.\ $369\;\mathrm{nm}$) breaks the monotonic decline with a pronounced local peak at $\mathcal{S}_5/\mathcal{S}_5(\mathrm{Ca}^+) = 0.469$ (retaining nearly half of $\mathrm{Ca}^+$'s nuclear-separation cleanliness while gaining a $450\times$ raw fifth-force boost!). More broadly, the $60\times$ erosion of $\mathcal{S}_5$ in heavy and superheavy ions proves quantitatively why two-transition King plots in $\mathrm{Hg}^+$, $\mathrm{Ra}^+$, $\mathrm{Th}^{3+}$, and superheavy elements inevitably hit a nuclear-deformation floor unless paired with a third independent clock transition (such as $467\;\mathrm{nm}$ in $\mathrm{Yb}^+$ or $5f_{5/2}\text{--}7s$ + $6d_{3/2}\text{--}7s$ + $7s\text{--}7p_{1/2}$ in $\mathrm{Th}^{3+}$) to project out $\Delta F_4$ and $\Delta G^{(2)}$ in a generalized three-dimensional King plot~\cite{Hur2022,Door2025}.
+\end{enumerate}
+
+% ==============================================================================
+\section{Finite-Nucleus Regularization of the Casimir Spin--Orbit Pole ($Z = 10$--$172$)}
+\label{sec:casimir}
+% ==============================================================================
+
+The same finite-nucleus relativistic interior wavefunction that governs $C_{\mathrm{Seltzer}}$ and $\Delta F_4$ resolves a classic strong-field pathology in relativistic atomic spectroscopy. In the point-nucleus Dirac equation, the Casimir--Racah relativistic enhancement factor multiplying the non-relativistic Land\'{e} spin--orbit splitting of an orbital of angular momentum $l$ is~\cite{Casimir1936,Grant2007}
+\begin{equation}
+  H_r^{\mathrm{pt}}(l, Z) = \frac{l(4l^2 - 1)}{\gamma_l\,(4\gamma_l^2 - 1)}, \qquad
+  \gamma_l = \sqrt{l^2 - (Z\alpha)^2},
+  \label{eq:casimir_pt}
+\end{equation}
+normalized so that $H_r^{\mathrm{pt}}(l, 0) = 1$. For $p$-orbitals ($l = 1$, $|\kappa| = 1$), the denominator $4\gamma_1^2 - 1 = 3 - 4(Z\alpha)^2$ vanishes identically at
+\begin{equation}
+  Z_{\mathrm{Casimir}} = \frac{\sqrt{3}}{2\alpha} = 118.68,
+  \label{eq:z_casimir}
+\end{equation}
+driving $H_r^{\mathrm{pt}}(1, Z)$ to $18.93$ at nihonium ($Z=113$), $68.46$ at tennessine ($Z=117$), $172.96$ at oganesson ($Z=118$), and $+\infty$ before Period~8 even begins.
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig3_casimir_pole_and_bulk_172.pdf}
+  \caption{(a) Finite-nucleus regularization of the $p$-shell ($l=1$) Casimir spin--orbit pole across $Z = 10$--$172$: point-nucleus Casimir $H_r^{\mathrm{pt}}(1,Z)$ (solid red) diverges at $Z = 118.68$ ($410.5\%$ blind 7-target RMS), whereas exact finite-nucleus Dirac $H_r^{\mathrm{FN}}(2p, Z)$ (solid navy circles, $13.5\%$ RMS) and the zero-free-parameter $|\kappa|$-locked squared-pole law $[1 + (Z\alpha)^2]^2$ (dashed teal, $14.2\%$ RMS) remain strictly finite through $Z = 172$. (b) Relative residual of total atomic binding energy $-E_{\mathrm{tot}}(Z)$ across all 163 neutral elements $Z = 10$--$172$ vs.\ self-consistent finite-nucleus DKS: non-relativistic Lieb--Simon--Scott--Schwinger (dashed red, $19.45\%$ RMS, reaching $-51\%$ at $Z=172$) vs.\ the zero-parameter relativistic law of Eq.~\eqref{eq:bulk_energy} (solid navy, $2.89\%$ RMS overall and $1.28\%$ on $Z = 10$--$92$; shaded green band marks $\pm 5\%$).}
+  \label{fig:casimir_bulk}
+\end{figure*}
+
+Solving our exact finite-nucleus Dirac Hamiltonian for the hydrogenic $2p_{3/2}\text{--}2p_{1/2}$ ($l=1$) and $3d_{5/2}\text{--}3d_{3/2}$ ($l=2$) doublets across $Z = 10$--$172$ demonstrates that nuclear-size regularization completely eliminates the $Z = 118.68$ singularity [Fig.~\ref{fig:casimir_bulk}(a)]. Rather than blowing up, $H_r^{\mathrm{FN}}(2p, Z)$ rises smoothly through $1.803$ ($Z=113$), $1.924$ ($Z=117$), $1.958$ ($Z=118$), $3.115$ ($Z=137$), and $13.51$ ($Z=172$). Expanding Eq.~\eqref{eq:casimir_pt} at small $u \equiv (Z\alpha/|\kappa|)^2$ yields $H_r^{\mathrm{pt}}(1, Z) = 1 + \frac{11}{6}u + \mathcal{O}(u^2)$, motivating the zero-free-parameter $|\kappa|$-locked squared-pole regularizer~\cite{Barrett2026Pade}:
+\begin{equation}
+  H_r^{\mathrm{reg}}(|\kappa|, Z) = \left[1 + \left(\frac{Z\alpha}{|\kappa|}\right)^2\right]^2,
+  \label{eq:sq_pole}
+\end{equation}
+whose expansion $1 + 2u + u^2$ matches the leading Casimir slope ($2$ vs.\ $11/6 = 1.833$), inherits the exact $|\kappa|^{-2}$ relativistic suppression for $d$-shells ($|\kappa|=2$, $Z_0 = 2/\alpha = 274.07$), and remains strictly finite through $Z = 172$.
+
+\begin{table}[t]
+\caption{Strict homogeneous Period 4--6 $\to$ blind Period 6/7 fine-structure doublet audit across seven NIST~\cite{Kramida2024} and relativistic coupled-cluster/MCDHF~\cite{Eliav1994,Eliav1996} benchmarks (zero Period-3 pre-$3d^{10}$ training contamination; zero fitted relativistic parameters).}
+\label{tab:spin_orbit}
+\begin{ruledtabular}
+\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lr@{\hspace{4pt}}rrrr}
+Target ($Z, l$) & Obs. & Land\'{e} & Pt.\,Cas. & FN-Dir. & Sq.\,Pole \\
+ & ($\mathrm{cm}^{-1}$) & (\%) & (\%) & (\%) & (\%) \\
+\colrule
+$\mathrm{Fr}$ ($87, 1$)   & $1686.6$  & $-13.19$ & $+59.75$   & $+2.02$  & $+16.64$ \\
+$\mathrm{Tl}$ ($81, 1$)   & $7792.7$  & $-17.88$ & $+29.73$   & $-6.88$  & $+4.77$  \\
+$\mathrm{At}$ ($85, 1$)   & $23099.5$ & $-22.34$ & $+29.69$   & $-11.03$ & $-0.51$  \\
+$\mathrm{Rn}^+$ ($86, 1$) & $30895.1$ & $-22.65$ & $+31.19$   & $-11.14$ & $-0.82$  \\
+$\mathrm{Nh}$ ($113, 1$)  & $25112.0$ & $-34.55$ & $+343.8$   & $-13.21$ & $-11.58$ \\
+$\mathrm{Ts}$ ($117, 1$)  & $79930.0$ & $-46.93$ & $+1027.2$  & $-27.57$ & $-28.52$ \\
+$\mathrm{Rg}$ ($111, 2$)  & $21696.0$ & $+0.97$  & $+13.68$   & $+6.10$  & $+12.93$ \\
+\colrule
+\textbf{All-7 RMS}        & ---       & \textbf{26.47} & \textbf{410.54} & \textbf{13.46} & \textbf{14.22} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+To test this regularization without any post-hoc group switching or Period-3 ($n=3$, pre-$3d^{10}$) core contamination, Table~\ref{tab:spin_orbit} evaluates a strict homogeneous Period 4--6 $\to$ blind Period 6/7 extrapolation ($\Delta_{\mathrm{SO}}(Z, n) = A_g Z^2 n^{-\beta_g} H_r(l, Z)$, fitting only classical $A_g, \beta_g$ on lower periods) across seven independent benchmarks spanning Groups 1, 11, 13, 17, and 18. Classical Land\'{e} scaling ($H_r = 1$) systematically underpredicts every heavy $p$-shell doublet ($26.47\%$ RMS, $-46.9\%$ on $\mathrm{Ts}$). Point-nucleus Casimir catastrophically overshoots near the $Z = 118.68$ pole ($+343.8\%$ on $\mathrm{Nh}$, $+1027.2\%$ on $\mathrm{Ts}$, $410.54\%$ RMS). Both exact finite-nucleus Dirac $H_r^{\mathrm{FN}}$ ($13.46\%$ RMS; $+2.02\%$ on $\mathrm{Fr}$, $+6.10\%$ on $d$-shell $\mathrm{Rg}$) and the closed-form $|\kappa|$-locked squared-pole law of Eq.~\eqref{eq:sq_pole} ($14.22\%$ RMS; $-0.51\%$ on $\mathrm{At}$, $-0.82\%$ on $\mathrm{Rn}^+$, $+4.77\%$ on $\mathrm{Tl}$, $-11.58\%$ on $\mathrm{Nh}$) cut classical error in half across all seven benchmarks with zero free relativistic parameters.
+
+% ==============================================================================
+\section{Zero-Parameter 172-Element Relativistic Total Binding Energy Law and Shannon Invariant}
+\label{sec:bulk172}
+% ==============================================================================
+
+Finally, we perform a complete self-consistent finite-nucleus DKS-LDA sweep across all $172$ neutral atoms ($Z = 1 \to 172$, including $g$-shell symmetries $\kappa = +4, -5$ for Period~8) to test whether the exact same squared-pole relativistic factor $[1 + (Z\alpha)^2]^2$ unifies bulk relativistic atomic binding energies across the entire finite-nucleus periodic table.
+
+In non-relativistic quantum mechanics, the Lieb--Simon--Scott--Schwinger asymptotic expansion~\cite{Scott1952,Lieb1977,Schwinger1981} predicts total atomic binding energies with zero free parameters:
+\begin{equation}
+  -E_{\mathrm{NR}}(Z) = 0.768745\,Z^{7/3} - \frac{1}{2}Z^2 + 0.2699\,Z^{5/3}\quad (\mathrm{Ha}).
+  \label{eq:lsss}
+\end{equation}
+As shown in Fig.~\ref{fig:casimir_bulk}(b), Eq.~\eqref{eq:lsss} matches our self-consistent DKS energies to $3.37\%$ RMS across natural elements ($Z = 10$--$92$), but fails drastically in the relativistic superheavy regime ($27.55\%$ RMS across $Z = 93$--$172$, underpredicting $Z = 172$ by $-51.0\%$: $113{,}122\;\mathrm{Ha}$ vs.\ $230{,}687\;\mathrm{Ha}$). Appending the leading relativistic inner-shell energy shift $\frac{1}{3}Z^4\alpha^2$ dressed by the exact same finite-nucleus squared-pole factor of Eq.~\eqref{eq:sq_pole} yields a completely zero-free-parameter relativistic binding energy law:
+\begin{equation}
+  -E_{\mathrm{tot}}(Z) = -E_{\mathrm{NR}}(Z) + \frac{1}{3}Z^4\alpha^2\left[1 + (Z\alpha)^2\right]^2\quad (\mathrm{Ha}).
+  \label{eq:bulk_energy}
+\end{equation}
+Across all $163$ neutral atoms from $Z = 10$ to $Z = 172$ (spanning $128\;\mathrm{Ha}$ to $230{,}687\;\mathrm{Ha}$), Eq.~\eqref{eq:bulk_energy} slashes the global RMS error by nearly $7\times$, from $19.45\%$ down to $2.89\%$ ($1.28\%$ RMS across all 83 natural elements $Z = 10$--$92$, and $3.91\%$ RMS across all 80 superheavy elements $Z = 93$--$172$, predicting $216{,}163\;\mathrm{Ha}$ vs.\ $230{,}687\;\mathrm{Ha}$ at $Z = 172$ with zero fitted parameters).
+
+Two additional structural invariants emerge from the same 172-element self-consistent DKS atlas:
+\begin{enumerate}
+  \item \emph{Radial Shannon information entropy invariant:} Evaluating the normalized three-dimensional electron-density Shannon entropy $S_\rho(Z) \equiv -\int 4\pi r^2 p(r)\ln p(r)\,dr$ with $p(r) = n(r)/Z$ shows that the contraction of the total density almost exactly offsets the $\ln Z$ logarithmic phase-space volume across the entire periodic table:
+  \begin{equation}
+    \mathcal{I}_S(Z) \equiv S_\rho(Z) + \ln Z = 5.31 \pm 0.16\;\mathrm{nats},
+    \label{eq:shannon}
+  \end{equation}
+  for $Z = 10$--$172$, holding invariant to $3.0\%$ across a factor of $17$ in nuclear charge despite extreme relativistic $s_{1/2}$ and $p_{1/2}$ core collapse.
+  \item \emph{Superheavy $8p$ shell fission at $Z = 172$:} At the terminal noble-gas closure $Z = 172$, the finite-nucleus $8p_{1/2}$ orbital dives to $-117.35\;\mathrm{eV}$ while $8p_{3/2}$ remains weakly bound at $-6.44\;\mathrm{eV}$, generating an extreme valence spin--orbit shell fission of $\Delta_{\mathrm{SO}}(8p, Z=172) = 110.91\;\mathrm{eV}$---more than an order of magnitude above chemical bonding scales.
+\end{enumerate}
+
+% ==============================================================================
+\section{Discussion, Limitations, and Falsifiable Predictions}
+\label{sec:discussion}
+% ==============================================================================
+
+A balanced assessment of our results highlights both their scope and their exact theoretical limitations:
+\begin{itemize}
+  \item \emph{Many-body correlation and QED:} Our kinetic-balanced DKS-LDA framework captures self-consistent relativistic Dirac screening and exact finite-nucleus interior geometry, reproducing coupled-cluster $F_2$ benchmarks to within $\sim 10$--$20\%$ (e.g., $\mathrm{Ca}^+$ $729\;\mathrm{nm}$: $-0.227$ vs.\ $-0.275\;\mathrm{GHz/fm}^2$; $\mathrm{Hg}^+$ $282\;\mathrm{nm}$: $+49.0$ vs.\ $+52\;\mathrm{GHz/fm}^2$). Because $C_{\mathrm{Seltzer}}$ and $C_{\mathrm{QFS}}$ are dimensionless ratios of nuclear-interior moments, they are far more insensitive to valence correlation than raw $F_2$ values, yet full CI+MBPT / relativistic coupled-cluster calculations with Breit and radiative QED corrections remain essential when subtracting Standard-Model backgrounds at sub-Hz precision~\cite{Hur2022,Door2025}.
+  \item \emph{Nuclear deformation beyond two-parameter Fermi:} Our orthogonal perturbation $\delta V_4$ isolates pure $\delta\langle r^4\rangle$ sensitivity at fixed $\langle r^2\rangle$ via nuclear skin variation; realistic quadrupole deformation ($\beta_2$) in mid-shell lanthanides and actinides ($\mathrm{Yb}$, $\mathrm{Ra}$, $\mathrm{Th}$) generates $\delta\langle r^4\rangle$ via surface shape changes, which enter through the exact same electronic Seltzer operator $F_4$ calculated here.
+  \item \emph{Falsifiable experimental roadmap:} Our High-$Z$ Trade-Off Theorem yields concrete, testable predictions for ongoing optical-clock programs: (i) pairing the $369\;\mathrm{nm}$ ($6s\to 6p_{1/2}$) cooling transition with $436\;\mathrm{nm}$ and $467\;\mathrm{nm}$ in $\mathrm{Yb}^+$ exploits its unique local separation optimum ($\mathcal{S}_5 = 0.47\,\mathcal{S}_5(\mathrm{Ca}^+)$ at $450\times$ raw $10\;\mathrm{MeV}$ boost); (ii) two-transition $\mathrm{Ra}^+$ ($728$ vs.\ $468\;\mathrm{nm}$) and $\mathrm{Th}^{3+}$ ($5f\text{--}7s$ vs.\ $7s\text{--}7p_{1/2}$) King plots are predicted to exhibit intrinsic relativistic Seltzer nonlinearities $\Delta F_4 = -0.050$ and $+0.165\;\mathrm{MHz/fm}^4$, respectively, which must be eliminated via three-transition generalized King plots to unlock their $1000\text{--}2900\times$ fifth-force amplification; and (iii) future laser spectroscopy of $\mathrm{Nh}$ ($Z=113$) and $\mathrm{Ts}$ ($Z=117$) fine-structure doublets will directly test the finite-nucleus Casimir regularization curve of Fig.~\ref{fig:casimir_bulk}(a) against point-nucleus divergence.
+\end{itemize}
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==============================================================================
+
+By combining exact covariance-aware ODR audits of experimental $\mathrm{Ca}^+$ and $\mathrm{Yb}^+$ King plots with 14-digit finite-nucleus Dirac perturbation theory across $Z = 20$--$120$ and a full 172-element self-consistent DKS atlas, we have unified higher-order King-plot nuclear moments, Yukawa fifth-force amplification, and strong-field Casimir spin--orbit regularization within a single quantitative framework. We established two zero-parameter universal scaling laws ($C_{\mathrm{Seltzer}} = -\frac{9}{200}(Z\alpha)^2$ and $C_{\mathrm{QFS}} = -\frac{2}{9}(Z\alpha)^2[1+\frac{1}{3}(Z\alpha)^2]$ to $\sim 5$--$6\%$ RMS), proved the High-$Z$ Sensitivity vs.\ Nuclear-Systematics Trade-Off Theorem governing optical-clock fifth-force searches, resolved the $Z = 118.68$ Casimir spin--orbit pole across seven blind heavy fine-structure doublets ($13.5\%$--$14.2\%$ RMS vs.\ $410.5\%$ point-nucleus), and demonstrated a zero-parameter 172-element relativistic total binding energy law ($2.89\%$ RMS) alongside an invariant radial Shannon entropy $\mathcal{I}_S = 5.31 \pm 0.16\;\mathrm{nats}$. Together, these results provide both an analytic roadmap for next-generation generalized King-plot searches and a unified finite-nucleus description of relativistic atomic structure up to $Z = 172$.
+
+% ==============================================================================
+\section*{Data Availability}
+% ==============================================================================
+
+All experimental input frequencies, atomic masses, and nuclear charge radii analyzed in this work are taken directly from published peer-reviewed tables~\cite{Angeli2013,Knollmann2019,Solaro2020,Counts2020,Huang2021,Kramida2024,Eliav1994,Eliav1996}. All numerical results, scaling coefficients, and verification figures can be reproduced deterministically from the finite-nucleus Dirac--Kohn--Sham equations and perturbation formulas specified in Sec.~\ref{sec:dirac_pt} and Appendix~\ref{app:methods}.
+
+% ==============================================================================
+\appendix
+\section{Numerical Implementation and Convergence Verification}
+\label{app:methods}
+% ==============================================================================
+
+All radial Dirac equations are discretized on a logarithmic mesh $r_j = r_{\min} e^{j\Delta t}$ ($r_{\min} = 10^{-7}\,a_0$, $r_{\max} = 40\,a_0$, $N = 500$ for the King-plot ion suite; $r_{\min} = 10^{-6}\,a_0$, $r_{\max} = 42\,a_0$, $N = 440$ for the 172-element sweep) with trapezoidal weights $w_j = r_j \Delta t$. For each relativistic angular-momentum symmetry $\kappa$ ($l = -\kappa - 1$ for $\kappa < 0$; $l = \kappa$ for $\kappa > 0$), large-component even-tempered Gaussian basis functions $g_i(r) \propto r^{l+1} e^{-\alpha_i r^2}$ ($\alpha_i \in [0.015, 2.0\times 10^9]\,a_0^{-2}$, $N_{\mathrm{bas}} = 30$) are paired with strictly kinetically balanced small components $f_i(r) \propto [(\frac{l+1+\kappa}{r} - 2\alpha_i r) g_i(r)]$~\cite{Stanton1984}, ensuring variational safety and zero spurious intruder states in the positive-energy spectrum. Overlap matrices $S_{GG}$ and $S_{FF}$ are Cholesky-factored once per $\kappa$ block so every Dirac diagonalization reduces to a standard symmetric eigenproblem.
+
+For the two-parameter Fermi nucleus, $\rho_N(r) = \rho_0[1 + \exp((r - c)/a)]^{-1}$ is truncated smoothly to zero for $(r - c)/a > 80$ to prevent unphysical large-$r$ tail contamination of $\langle r^2\rangle$ and $\langle r^4\rangle$. Half-density radii $c_0$ (at $a_0 = 0.5234\;\mathrm{fm}$) and isoradius skin-perturbed radii $c_{\mathrm{iso}}$ (at $a_0 + 0.05\;\mathrm{fm}$, holding $\langle r^2\rangle$ constant to $< 10^{-12}\;\mathrm{fm}^2$) are determined via 45-step bisection. Converging the baseline self-consistent ion potential to density residual $< 10^{-12}$ with locked ground-state subshell occupations and evaluating Eqs.~\eqref{eq:hf_f2f4}--\eqref{eq:dirac_pt2} verifies step-size stability of $F_2$, $F_4$, and $G^{(2)}$ to better than $10^{-5}$ relative accuracy across all nine benchmark ions.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

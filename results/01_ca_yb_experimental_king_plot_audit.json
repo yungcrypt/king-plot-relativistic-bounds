@@ -1,0 +1,123 @@
+{
+  "timestamp_utc": "2026-12-26T13:53:56.929901+00:00",
+  "Ca_plus_Solaro2020_Knollmann2019": {
+    "pairs": [
+      "(42,40)",
+      "(44,40)",
+      "(48,40)"
+    ],
+    "fit": {
+      "F_ba": -0.0014832800458485205,
+      "K_ba": 496.92980310029566,
+      "chi2": 1.4685,
+      "dof": 1,
+      "p_value": 0.22558,
+      "equiv_sigma": 1.21,
+      "residuals": [
+        0.0199,
+        -0.0067,
+        0.0009
+      ],
+      "sig_eff": [
+        0.0202,
+        0.0097,
+        0.0065
+      ],
+      "z_scores": [
+        0.987,
+        -0.688,
+        0.144
+      ]
+    },
+    "residuals_DSIS_Hz": [
+      23.69,
+      -15.23,
+      3.75
+    ],
+    "sigma_eff_DSIS_Hz": [
+      24.05,
+      22.05,
+      27.1
+    ]
+  },
+  "Yb_plus_Counts2020": {
+    "pairs": [
+      "168,170",
+      "170,172",
+      "172,174",
+      "174,176"
+    ],
+    "linear_king_fit": {
+      "F_ba": 1.011410547073248,
+      "K_ba": 1202022.3918529118,
+      "chi2": 8.49,
+      "dof": 2,
+      "p_value": 0.014335,
+      "equiv_sigma": 2.45,
+      "residuals": [
+        54.9942,
+        -115.8077,
+        118.4875,
+        -77.4707
+      ],
+      "sig_eff": [
+        60.8533,
+        75.8982,
+        63.5334,
+        56.6962
+      ],
+      "z_scores": [
+        0.904,
+        -1.526,
+        1.865,
+        -1.366
+      ]
+    },
+    "residuals_411_kHz": [
+      0.386,
+      -0.793,
+      0.793,
+      -0.507
+    ],
+    "sigma_eff_411_kHz": [
+      0.427,
+      0.52,
+      0.425,
+      0.371
+    ],
+    "nonlinearity_patterns": {
+      "experimental_Counts2020": {
+        "zeta_plus_kHz": 2.479,
+        "zeta_minus_kHz": -0.121,
+        "sigma_zeta_kHz": 0.878,
+        "unit_zeta_plus": 0.9988,
+        "unit_zeta_minus": -0.0488,
+        "ratio_zp_over_zm": -20.488
+      },
+      "nuclear_QFS_Angeli2013": {
+        "unit_zeta_plus": -0.9631,
+        "unit_zeta_minus": -0.2691,
+        "ratio_zp_over_zm": 3.578
+      },
+      "yukawa_fifth_force_dN2": {
+        "unit_zeta_plus": -0.9935,
+        "unit_zeta_minus": 0.1143,
+        "ratio_zp_over_zm": -8.694
+      },
+      "cosine_alignment_with_QFS": 0.9488,
+      "cosine_alignment_with_Yukawa": 0.9979
+    },
+    "single_source_fits_dof1": {
+      "linear_plus_nuclear_QFS": {
+        "chi2_dof1": 0.8602,
+        "delta_chi2_vs_linear": 7.6298,
+        "c_nl": -0.043838881790363715
+      },
+      "linear_plus_yukawa_dN2": {
+        "chi2_dof1": 0.0448,
+        "delta_chi2_vs_linear": 8.4452,
+        "c_nl": -0.037182690432197275
+      }
+    }
+  }
+}
